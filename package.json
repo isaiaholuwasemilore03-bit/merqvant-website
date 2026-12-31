@@ -1,0 +1,20 @@
+{
+  "name": "merqvant-website",
+  "version": "1.1.0",
+  "private": true,
+  "description": "MERQVANT INNOVATION website \u2014 Building What's Next.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');const need=['scripts/build.mjs','scripts/pages/home.mjs','src/css/styles.css','src/js/main.js','content/site.json','lib/contact-core.js','worker/index.js','wrangler.jsonc'];const miss=need.filter(f=>!fs.existsSync(f));if(miss.length){console.error('UPLOAD INCOMPLETE: '+miss.join(', '));process.exit(1)}\" && node scripts/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "npm run build && node scripts/check.mjs",
+    "optimize-images": "node scripts/optimize-images.mjs"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.0"
+  }
+}

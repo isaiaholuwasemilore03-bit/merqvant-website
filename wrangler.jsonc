@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers with static assets. Keep this name aligned with the
+  // existing Cloudflare project so deployments update the current site.
+  "name": "merqvant-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-01-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  }
+}
